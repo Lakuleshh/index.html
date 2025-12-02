@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure Checkout - Yonex ArcSaber 11 Play Bundle">
+    <title>Checkout | Yonex Bundle</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .checkout-container {
+            max-width: 800px;
+            margin: 120px auto 60px;
+            padding: 40px;
+            background: rgba(0, 34, 68, 0.8);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .checkout-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .checkout-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--gray-text);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--neon-red);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .payment-options {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .payment-option {
+            flex: 1;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .payment-option:hover,
+        .payment-option.selected {
+            border-color: var(--neon-red);
+            background: rgba(255, 0, 51, 0.1);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--neon-red);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        .checkout-btn:hover {
+            background: #cc0029;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="navbar">
+        <div class="promo-bar">
+            🚀 STUDENT PROMO: USE CODE "MSU2025" FOR 10% OFF
+        </div>
+        <nav>
+            <div class="logo">YONEX <span>BUNDLE</span></div>
+            <div class="nav-links">
+                <a href="Home.html#home">Home</a>
+                <a href="Home.html#shop">Collection</a>
+                <a href="Home.html#about">Team</a>
+                <a href="Home.html#support">Support</a>
+                <a href="payment.html" style="color: var(--neon-red); font-weight: 700;">Cart 🛒</a>
+            </div>
+            <div class="hamburger">☰</div>
+        </nav>
+    </header>
+
+    <div class="checkout-container">
+        <div class="checkout-header">
+            <h2>Your Cart</h2>
+            <div id="cart-items" style="margin-bottom: 20px; text-align: left;">
+                <!-- Cart items will be injected here -->
+                <p style="text-align: center; color: #888;">Your cart is empty.</p>
+            </div>
+            <div
+                style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700;">
+                <span>Total:</span>
+                <span id="cart-total" style="color: var(--neon-red);">RM 0.00</span>
+            </div>
+        </div>
+
+        <div class="checkout-header" style="margin-top: 50px;">
+            <h2>Secure Checkout</h2>
+            <p>Complete your order to own the court.</p>
+        </div>
+
+        <form
+            onsubmit="event.preventDefault(); alert('Order Placed Successfully! Thank you for shopping with Yonex Bundle.'); localStorage.removeItem('cart'); window.location.href='Home.html';">
+            <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" required placeholder="John Doe">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" required placeholder="john@student.msu.edu.my">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Shipping Address</label>
+                <input type="text" class="form-control" required placeholder="123 Jalan Sport">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">City</label>
+                    <input type="text" class="form-control" required placeholder="Shah Alam">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Postcode</label>
+                    <input type="text" class="form-control" required placeholder="40100">
+                </div>
+            </div>
+
+            <h3 style="margin: 30px 0 20px;">Payment Method</h3>
+            <div class="payment-options">
+                <div class="payment-option selected" onclick="selectPayment(this)">
+                    Credit Card
+                </div>
+                <div class="payment-option" onclick="selectPayment(this)">
+                    FPX Banking
+                </div>
+                <div class="payment-option" onclick="selectPayment(this)">
+                    GrabPay
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Card Number</label>
+                <input type="text" class="form-control" placeholder="0000 0000 0000 0000">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Expiry Date</label>
+                    <input type="text" class="form-control" placeholder="MM/YY">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">CVV</label>
+                    <input type="text" class="form-control" placeholder="123">
+                </div>
+            </div>
+
+            <button type="submit" class="checkout-btn">PLACE ORDER</button>
+        </form>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Yonex Bundle</h4>
+                <p>Empowering student athletes with professional gear.</p>
+                <div class="social-icons" style="margin-top:20px;">
+                    <span>IG</span>
+                    <span>FB</span>
+                    <span>X</span>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">Warranty Info</a></li>
+                    <li><a href="#">Track Order</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>We Accept</h4>
+                <div class="payment-methods">
+                    <span>VISA</span>
+                    <span>MASTERCARD</span>
+                    <span>FPX</span>
+                    <span>GRABPAY</span>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; padding: 20px; border-top: 1px solid #222;">
+            &copy; 2025 Yonex ArcSaber Assignment Group.
+        </div>
+    </footer>
+
+    <script>
+        function selectPayment(element) {
+            document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        // Mobile menu logic for this page
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+        }
+
+        // Load Cart Items
+        window.onload = function () {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total');
+
+            if (cart.length > 0) {
+                cartItemsContainer.innerHTML = ''; // Clear empty message
+                let total = 0;
+
+                cart.forEach((item, index) => {
+                    total += item.price;
+                    const itemDiv = document.createElement('div');
+                    itemDiv.style.cssText = 'display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);';
+                    itemDiv.innerHTML = `
+                        <span>${item.name}</span>
+                        <span>RM ${item.price.toFixed(2)}</span>
+                    `;
+                    cartItemsContainer.appendChild(itemDiv);
+                });
+
+                cartTotalElement.textContent = `RM ${total.toFixed(2)}`;
+            }
+        };
+    </script>
+</body>
+
+</html>

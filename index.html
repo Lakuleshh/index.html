@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Yonex ArcSaber 11 Play Bundle - Exclusive deals for students.">
+    <title>Yonex ArcSaber 11 Play | Own The Court</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header id="navbar">
+        <div class="promo-bar">
+            🚀 STUDENT PROMO: USE CODE "MSU2025" FOR 10% OFF
+        </div>
+        <nav>
+            <div class="logo">YONEX <span>BUNDLE</span></div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#shop">Collection</a>
+                <a href="#about">Team</a>
+                <a href="#support">Support</a>
+                <a href="payment.html" style="color: var(--neon-red); font-weight: 700;">Cart 🛒</a>
+            </div>
+            <div class="hamburger">☰</div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hidden">
+            <h1>Own The Court.<br>Control Every Shot.</h1>
+            <p>The ArcSaber 11 Play Bundle. Designed for University Athletes.</p>
+            <a href="#shop" class="cta-btn">Shop The Bundle</a>
+        </div>
+
+        <div class="video-container hidden">
+            <div class="play-button">▶</div>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">WATCH TEASER (30s)</p>
+        </div>
+    </section>
+
+    <section id="shop" class="section">
+        <div class="section-header hidden">
+            <h2>The Collection</h2>
+            <p>Choose your weapon. All bundles include free grip.</p>
+        </div>
+
+        <div class="shop-filters hidden">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="pro">Pro Series</button>
+            <button class="filter-btn" data-filter="starter">Starter Packs</button>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-card hidden" data-category="pro">
+                <span class="badge">Best Seller</span>
+                <div class="product-img-box">
+                    <img src="https://via.placeholder.com/300x300.png?text=ArcSaber+11" alt="ArcSaber 11 Racket">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">ArcSaber 11 Play Bundle</div>
+                    <div class="price-wrapper">
+                        <span class="old-price">RM 729.99</span>
+                        <span class="price">RM 629.99</span>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('ArcSaber 11 Play', 629.99)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card hidden" data-category="pro">
+                <div class="product-img-box">
+                    <img src="https://via.placeholder.com/300x300.png?text=Pro+Power" alt="Pro Power Racket">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">Pro Power Edition</div>
+                    <div class="price-wrapper">
+                        <span class="price">RM 659.99</span>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Pro Power Edition', 659.99)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card hidden" data-category="starter">
+                <span class="badge" style="background:#003366">Beginner</span>
+                <div class="product-img-box">
+                    <img src="https://via.placeholder.com/300x300.png?text=Starter+Kit" alt="Starter Kit Racket">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">MSU Starter Kit</div>
+                    <div class="price-wrapper">
+                        <span class="price">RM 349.99</span>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Starter Kit', 349.99)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card hidden" data-category="starter">
+                <div class="product-img-box">
+                    <img src="https://via.placeholder.com/300x300.png?text=Duo+Control" alt="Duo Control Racket">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">Duo Control Pack</div>
+                    <div class="price-wrapper">
+                        <span class="price">RM 599.99</span>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Duo Control', 599.99)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card hidden" data-category="pro">
+                <div class="product-img-box">
+                    <img src="https://via.placeholder.com/300x300.png?text=Neon+Edition" alt="Neon Edition Racket">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">ArcSaber Neon Red</div>
+                    <div class="price-wrapper">
+                        <span class="price">RM 629.99</span>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Neon Edition', 629.99)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card hidden" data-category="pro">
+                <div class="product-img-box">
+                    <img src="https://via.placeholder.com/300x300.png?text=NanoFlare+Speed"
+                        alt="NanoFlare Speed Racket">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">NanoFlare Speed</div>
+                    <div class="price-wrapper">
+                        <span class="price">RM 559.99</span>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('NanoFlare Speed', 559.99)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card hidden" data-category="starter">
+                <div class="product-img-box">
+                    <img src="https://via.placeholder.com/300x300.png?text=Placeholder+1" alt="Placeholder Product 1">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">Yonex Placeholder 1</div>
+                    <div class="price-wrapper">
+                        <span class="price">RM 299.99</span>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Placeholder 1', 299.99)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card hidden" data-category="pro">
+                <div class="product-img-box">
+                    <img src="https://via.placeholder.com/300x300.png?text=Placeholder+2" alt="Placeholder Product 2">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">Yonex Placeholder 2</div>
+                    <div class="price-wrapper">
+                        <span class="price">RM 459.99</span>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Placeholder 2', 459.99)">ADD TO CART</button>
+                </div>
+            </div>
+
+            <div class="product-card hidden" data-category="starter">
+                <div class="product-img-box">
+                    <img src="https://via.placeholder.com/300x300.png?text=Placeholder+3" alt="Placeholder Product 3">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">Yonex Placeholder 3</div>
+                    <div class="price-wrapper">
+                        <span class="price">RM 399.99</span>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Placeholder 3', 399.99)">ADD TO CART</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section team-section">
+        <div class="section-header hidden">
+            <h2>The Squad</h2>
+            <p>Meeting the requirements of Assignment 2</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-card hidden">
+                <img src="Hany1.jpg" class="avatar" alt="Lailyana Farhany">
+                <div class="role">E-Marketing Strategist</div>
+                <h3>Lailyana Farhany</h3>
+            </div>
+            <div class="team-card hidden">
+                <img src="Ryan1.jpg" class="avatar" alt="Ryan Danish">
+                <div class="role">Ad Designer</div>
+                <h3>Ryan Danish</h3>
+            </div>
+            <div class="team-card hidden">
+                <img src="laku1.jpg" class="avatar" alt="Lakuleshh Levis">
+                <div class="role">Data Analyst</div>
+                <h3>Lakuleshh Levis</h3>
+            </div>
+            <div class="team-card hidden">
+                <img src="Zarul1.jpg" class="avatar" alt="M. Zarul Aziri">
+                <div class="role">Ads Manager</div>
+                <h3>M. Zarul Aziri</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="support" class="section">
+        <div class="section-header hidden">
+            <h2>Support & FAQ</h2>
+        </div>
+        <div class="faq-container hidden">
+            <div class="faq-item">
+                <div class="faq-question">
+                    How long is shipping to Shah Alam?
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Standard shipping takes 3-5 business days. Since we are based in MSU, on-campus delivery is
+                    available within 24 hours!
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    Is the racket original?
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes, 100% authentic Yonex. Every bundle comes with a serial number verification card.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    What is the "Smash Points" Loyalty Program?
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Earn 1 point for every Ringgit spent. 500 Points = RM20 Voucher. Students get 2x points during exam
+                    week!
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    Do the rackets come strung?
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! All our bundles include professional stringing. You can request specific tension in the order
+                    notes, otherwise, we use the recommended 24lbs.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    What is the warranty period?
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    We offer a 3-month manufacturer warranty against defects. This covers frame cracks not caused by
+                    clashes or misuse.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    Can I return or exchange my order?
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Returns are accepted within 7 days of receipt if the item is unused and the plastic wrap on the
+                    handle is intact.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    Do you offer special rates for Badminton Clubs?
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Absolutely! Registered university clubs get an additional 15% off on bulk orders of 5 rackets or
+                    more. Contact us for a quote.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    What payment methods do you accept?
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    We accept FPX Online Banking, Credit/Debit Cards (Visa/Mastercard), GrabPay, and Touch 'n Go
+                    eWallet.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    Do you ship internationally?
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Currently, we only ship within Malaysia and Singapore. We are working on expanding to other
+                    Southeast Asian countries soon!
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    Which racket is best for beginners?
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    We recommend the **MSU Starter Kit** or the **ArcSaber 11 Play**. Both offer a large sweet spot and
+                    are forgiving for players developing their technique.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Yonex Bundle</h4>
+                <p>Empowering student athletes with professional gear.</p>
+                <div class="social-icons" style="margin-top:20px;">
+                    <span>IG</span>
+                    <span>FB</span>
+                    <span>X</span>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">Warranty Info</a></li>
+                    <li><a href="#">Track Order</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>We Accept</h4>
+                <div class="payment-methods">
+                    <span>VISA</span>
+                    <span>MASTERCARD</span>
+                    <span>FPX</span>
+                    <span>GRABPAY</span>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; padding: 20px; border-top: 1px solid #222;">
+            &copy; 2025 Yonex ArcSaber Assignment Group.
+        </div>
+    </footer>
+
+    <div id="toast">Added to Cart Successfully!</div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
