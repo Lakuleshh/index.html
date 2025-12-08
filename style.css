@@ -1,0 +1,649 @@
+/* =========================================
+   1. GLOBAL RESET & VARIABLES
+   ========================================= */
+:root {
+    --neon-red: #ff0033;
+    --dark-navy: #001a33;
+    --pure-white: #ffffff;
+    --gray-text: #cccccc;
+    --accent-blue: #00ccff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--dark-navy);
+    color: var(--pure-white);
+    overflow-x: hidden;
+}
+
+/* =========================================
+   2. NAVBAR STYLES
+   ========================================= */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 0;
+    z-index: 1000;
+    transition: 0.4s;
+    display: flex;
+    flex-direction: column;
+}
+
+header.scrolled {
+    background: rgba(0, 26, 51, 0.95);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+header.scrolled nav {
+    padding: 15px 50px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    width: 100%;
+    transition: 0.4s;
+}
+
+.logo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    color: var(--pure-white);
+}
+
+.logo span {
+    color: var(--neon-red);
+    font-style: italic;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--pure-white);
+    font-weight: 500;
+    font-size: 1rem;
+    position: relative;
+    transition: 0.3s;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--neon-red);
+    transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.hamburger {
+    display: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* =========================================
+   3. HERO SECTION
+   ========================================= */
+.hero {
+    height: 100vh;
+    background: linear-gradient(135deg, rgba(0, 26, 51, 0.6), rgba(0, 51, 102, 0.5)),
+        url('hero_bg.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    position: relative;
+}
+
+.hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px rgba(0, 204, 255, 0.6);
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px rgba(0, 204, 255, 0.4);
+    }
+
+    to {
+        text-shadow: 0 0 30px rgba(0, 204, 255, 0.9);
+    }
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin: 0 auto 40px auto;
+    color: var(--gray-text);
+    max-width: 600px;
+    text-align: center;
+}
+
+.cta-btn {
+    padding: 15px 40px;
+    background-color: var(--neon-red);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    transition: 0.3s;
+    box-shadow: 0 0 15px var(--neon-red);
+}
+
+.cta-btn:hover {
+    background-color: #cc0029;
+    transform: scale(1.05);
+    box-shadow: 0 0 25px var(--neon-red);
+}
+
+.video-container {
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.play-button {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid var(--pure-white);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+}
+
+.video-container:hover .play-button {
+    background: var(--neon-red);
+    border-color: var(--neon-red);
+    transform: scale(1.1);
+}
+
+/* =========================================
+   4. PROMO BAR
+   ========================================= */
+.promo-bar {
+    background-color: var(--neon-red);
+    color: white;
+    text-align: center;
+    padding: 5px 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1001;
+    width: 100%;
+    transition: all 0.3s ease-in-out;
+    max-height: 40px;
+    opacity: 1;
+    overflow: hidden;
+}
+
+header.scrolled .promo-bar {
+    max-height: 0;
+    padding: 0;
+    opacity: 0;
+}
+
+/* =========================================
+   5. SECTIONS GENERAL
+   ========================================= */
+.section {
+    padding: 80px 10%;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.section-header p {
+    color: var(--gray-text);
+}
+
+/* =========================================
+   6. SHOP SECTION
+   ========================================= */
+.shop-filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 2px solid var(--gray-text);
+    color: var(--gray-text);
+    padding: 8px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    border-color: var(--neon-red);
+    background: var(--neon-red);
+    color: white;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+.product-card {
+    background: #002244;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.4s;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-color: var(--accent-blue);
+}
+
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--neon-red);
+    color: white;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 4px;
+    z-index: 10;
+}
+
+.product-img-box {
+    background: #f4f4f4;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.product-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.product-card:hover .product-img-box img {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.product-details {
+    padding: 25px;
+    text-align: center;
+}
+
+.product-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.price-wrapper {
+    margin-bottom: 20px;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #888;
+    margin-right: 10px;
+    font-size: 0.9rem;
+}
+
+.price {
+    color: var(--neon-red);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.add-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--dark-navy);
+    color: white;
+    border: 2px solid var(--accent-blue);
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 5px;
+}
+
+.add-btn:hover {
+    background: var(--accent-blue);
+    color: var(--dark-navy);
+}
+
+/* =========================================
+   7. TEAM SECTION (The Squad)
+   ========================================= */
+.team-section {
+    background: #001122;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.team-card {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+    border: 1px solid transparent;
+}
+
+.team-card:hover {
+    border-color: var(--neon-red);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    border: 3px solid var(--neon-red);
+    object-fit: cover;
+}
+
+.role {
+    font-size: 0.8rem;
+    color: var(--gray-text);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.team-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* =========================================
+   8. FAQ SECTION
+   ========================================= */
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background: rgba(255, 255, 255, 0.05);
+    margin-bottom: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.faq-question {
+    padding: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.faq-question:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 20px;
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--gray-text);
+    transition: max-height 0.3s ease-out, padding 0.3s ease;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 200px;
+    /* Adjust if content is longer */
+    padding: 20px;
+}
+
+.faq-icon {
+    transition: 0.3s;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(180deg);
+    color: var(--neon-red);
+}
+
+/* =========================================
+   9. FOOTER
+   ========================================= */
+footer {
+    background: #000;
+    padding-top: 60px;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 0 10% 40px;
+    gap: 40px;
+}
+
+.footer-col h4 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    color: #888;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: var(--neon-red);
+}
+
+.payment-methods span {
+    display: inline-block;
+    background: #222;
+    padding: 5px 10px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: white;
+}
+
+/* =========================================
+   10. TOAST NOTIFICATION
+   ========================================= */
+#toast {
+    visibility: hidden;
+    min-width: 250px;
+    background-color: var(--neon-red);
+    color: #fff;
+    text-align: center;
+    border-radius: 5px;
+    padding: 16px;
+    position: fixed;
+    z-index: 1002;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+#toast.show {
+    visibility: visible;
+    animation: fadein 0.5s, fadeout 0.5s 2.5s;
+}
+
+@keyframes fadein {
+    from {
+        bottom: 0;
+        opacity: 0;
+    }
+
+    to {
+        bottom: 30px;
+        opacity: 1;
+    }
+}
+
+@keyframes fadeout {
+    from {
+        bottom: 30px;
+        opacity: 1;
+    }
+
+    to {
+        bottom: 0;
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   11. SCROLL ANIMATIONS (Hidden State)
+   ========================================= */
+.hidden {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   12. RESPONSIVE DESIGN
+   ========================================= */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        /* Hidden by default on mobile */
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: rgba(0, 26, 51, 0.98);
+        width: 100%;
+        text-align: center;
+        padding: 20px 0;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .section {
+        padding: 60px 5%;
+    }
+}
+
+/* =========================================
+   13. FOOTER LOGOS
+   ========================================= */
+.social-icons img,
+.payment-methods img {
+    height: 30px;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    vertical-align: middle;
+    background: white;
+    padding: 2px;
+    border-radius: 4px;
+}
+
+.social-icons img:hover,
+.payment-methods img:hover {
+    transform: scale(1.1);
+}
